@@ -23,10 +23,10 @@ To allow direct access to storage devices via remote connection, you need to cha
 
 Some distributions deny direct device access, and you have to manually add your user account to appropriate group to get it
 
-1. Check permissions on /dev/sr* devices
+1. Check permissions on `/dev/sr*` devices
    <pre lang="plain" class="notranslate"><code>myuser@mypc:~$ ls -l /dev/sr*
    brw-rw----+ 1 root cdrom 11, 0 Feb  2 21:54 /dev/sr0</code></pre>
-   where cdrom group is assigned for optical media access
+   where `cdrom` group is assigned for optical media access
 1. Add your user to the appropriate group, then reboot (logging out may or may not be sufficient)
     <pre lang="plain" class="notranslate"><code>myuser@mypc:~$ sudo usermod -a -G cdrom myuser</code></pre>
 1. Check that your user is in fact present in the group
